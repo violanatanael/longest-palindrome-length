@@ -8,7 +8,9 @@ import { join } from "node:path";
 
 function longestPalindromeLength(s: string): number {
   const n = s.length;
-  if (n === 0) return 0;
+  if (n < 2) return n;
+  // A whole line of one repeated character needs no radii at all.
+  if (s === s[0].repeat(n)) return n;
   // Odd radii: d1[i] = radius count, palindrome s[i-d1[i]+1 .. i+d1[i]-1].
   const d1 = new Int32Array(n);
   let l = 0;
